@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundCloud Audio Downloader</title>
+  <meta name="description" content="Download high quality audio tracks, playlists, and sets from SoundCloud with embedded metadata and album art.">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♫</text></svg>">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-badge">
+        <span class="brand-icon">♫</span> SoundCloud Audio Downloader
+      </div>
+      <h1>Download SoundCloud Audio</h1>
+      <p class="tagline">Extract high-quality tracks, playlists & sets with complete metadata tags and high-res cover art.</p>
+    </header>
+
+    <!-- Search Input Card -->
+    <main class="search-card">
+      <div class="input-group">
+        <div class="input-wrapper">
+          <span class="input-icon">🔗</span>
+          <input 
+            type="url" 
+            id="urlInput" 
+            class="url-input" 
+            placeholder="Paste SoundCloud link (e.g. https://soundcloud.com/artist/track-name)" 
+            autocomplete="off" 
+            spellcheck="false"
+          >
+        </div>
+        <button id="fetchBtn" class="btn-fetch">
+          <span>Inspect Link</span>
+          <span id="fetchSpinner" class="hidden">⏳</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Error Alert Banner -->
+    <div id="errorAlert" class="progress-card hidden" style="border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.1);">
+      <div class="progress-header" style="color: #ef4444;">
+        <span id="errorMessage" class="progress-title">Error message goes here</span>
+      </div>
+    </div>
+
+    <!-- Metadata Preview Card -->
+    <section id="previewCard" class="preview-card hidden">
+      <div class="media-header">
+        <div class="artwork-container">
+          <img id="artworkImg" class="artwork-img" src="" alt="Album Artwork">
+        </div>
+        <div class="media-details">
+          <span id="typeBadge" class="badge-type">TRACK</span>
+          <h2 id="mediaTitle" class="media-title">Track Title</h2>
+          <p id="mediaArtist" class="media-artist">Artist / Uploader</p>
+          <div class="media-meta">
+            <div id="metaDurationWrapper" class="meta-item">
+              <span>⏱</span> <span id="metaDuration">00:00</span>
+            </div>
+            <div id="metaTrackCountWrapper" class="meta-item hidden">
+              <span>🎵</span> <span id="metaTrackCount">0 Tracks</span>
+            </div>
+            <div id="metaGenreWrapper" class="meta-item hidden">
+              <span>🏷</span> <span id="metaGenre">Electronic</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playlist Entries Accordion -->
+      <div id="playlistSection" class="playlist-section hidden">
+        <h3 class="playlist-header">Playlist Tracks</h3>
+        <div id="trackList" class="track-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Download Config Grid -->
+      <div class="options-grid">
+        <div class="option-group">
+          <label for="formatSelect" class="option-label">Audio Format</label>
+          <select id="formatSelect" class="select-control">
+            <option value="mp3" selected>MP3 (.mp3)</option>
+            <option value="wav">WAV (.wav)</option>
+            <option value="flac">FLAC (.flac)</option>
+            <option value="m4a">M4A / AAC (.m4a)</option>
+            <option value="opus">OPUS (.opus)</option>
+          </select>
+        </div>
+
+        <div class="option-group">
+          <label for="qualitySelect" class="option-label">Audio Bitrate</label>
+          <select id="qualitySelect" class="select-control">
+            <option value="320" selected>320 kbps (High Quality)</option>
+            <option value="256">256 kbps (Medium)</option>
+            <option value="128">128 kbps (Standard)</option>
+            <option value="best">Best Available</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Start Download Action Button -->
+      <button id="downloadBtn" class="btn-download">
+        <span>⬇ Download Audio</span>
+      </button>
+    </section>
+
+    <!-- Download Progress Card -->
+    <section id="progressCard" class="progress-card hidden">
+      <div class="progress-header">
+        <span id="progressStatus" class="progress-title">Downloading...</span>
+        <span id="progressPercent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBarFill" class="progress-bar-fill"></div>
+      </div>
+      <div class="progress-info">
+        <span id="progressFileName">Preparing audio stream...</span>
+        <span id="progressMeta">Speed: 0 KB/s</span>
+      </div>
+    </section>
+
+    <!-- Completed Files Section -->
+    <section id="completedCard" class="completed-card hidden">
+      <h3 class="playlist-header" style="color: #10b981;">✓ Download Complete</h3>
+      <div id="fileList" style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
