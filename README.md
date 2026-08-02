@@ -75,7 +75,7 @@ The application operates as a multi-stage pipeline combining URL resolution, med
 In your terminal, navigate to the project directory:
 
 ```bash
-cd /Users/vimukthi/anty
+cd /Users/..../...
 
 # Create Python virtual environment
 python3 -m venv venv
@@ -215,7 +215,7 @@ If you see `dquote>` in your terminal after pasting a link, press **`Ctrl + C`**
 ## 📁 Project Architecture
 
 ```
-/Users/vimukthi/anty/
+
 ├── soundcloud_downloader/
 │   ├── core/
 │   │   ├── downloader.py   # Core yt-dlp & ffmpeg downloader engine
